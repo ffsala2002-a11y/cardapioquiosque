@@ -1,4 +1,4 @@
-export default function Navbar({ nome, q, setQ, count, onMenu }) {
+export default function Navbar({ nome, q, setQ, count, onMenu, tracked = 0, onTrack }) {
   return (
     <header className="nav">
       <div className="nav-in">
@@ -14,6 +14,12 @@ export default function Navbar({ nome, q, setQ, count, onMenu }) {
           onChange={(e) => setQ(e.target.value)}
           aria-label="Buscar no cardápio"
         />
+        {onTrack && (
+          <button className="menu-btn track-btn" onClick={onTrack} aria-label="Acompanhar meu pedido">
+            <span aria-hidden="true">🧾</span>
+            {tracked > 0 && <span className="badge dot" aria-hidden="true" />}
+          </button>
+        )}
         <button className="menu-btn" onClick={onMenu} aria-label="Abrir meu pedido">
           <span aria-hidden="true">☰</span>
           {count > 0 && <span className="badge">{count}</span>}
