@@ -1,0 +1,18 @@
+# Dependências
+node_modules/
+**/node_modules/
+
+# Builds
+dist/
+**/dist/
+
+# Arquivos privados
+.env
+.env.*
+!.env.example
+
+# Arquivos compactados
+*.zip
+
+# Configurações temporárias do Supabase
+supabase/.temp/
